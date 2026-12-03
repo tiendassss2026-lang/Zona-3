@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>ZONA 3 | Donde el antojo se hace sabor — Santiago Sacatepéquez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{colors:{slatebg:'#1A1A1A',cardbg:'#242424',cardhover:'#2A2A2A',gold:'#D4A359',goldlight:'#E6BC7A',crimson:'#E63946',ember:'#F97316',muted:'#B0B0B0'},fontFamily:{sans:['Inter','sans-serif'],display:['Montserrat','Poppins','sans-serif'],heading:['Poppins','sans-serif']}}}};
+</script>
+<style>
+body{background-color:#1A1A1A;color:#FFFFFF;font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#1A1A1A}
+::-webkit-scrollbar-thumb{background:#333333;border-radius:9999px}
+::-webkit-scrollbar-thumb:hover{background:#D4A359}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(212,163,89,0.25)}50%{box-shadow:0 0 25px rgba(212,163,89,0.55)}}
+.gold-glow{animation:pulseGlow 3s infinite}
+</style>
+</head>
+<body class="bg-[#1A1A1A] text-white antialiased selection:bg-[#D4A359] selection:text-[#1A1A1A]">
+
+<div id="subscription-lock-screen" class="fixed inset-0 z-[100] hidden bg-[#111111]/95 backdrop-blur-xl flex items-center justify-center p-4">
+  <div class="max-w-lg w-full bg-[#242424] border-2 border-[#E63946] rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+    <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-[#E63946]/15 border border-[#E63946]/40 flex items-center justify-center text-[#E63946] text-4xl">
+      <i class="fa-solid fa-lock"></i>
+    </div>
+    <span class="inline-block px-3 py-1 rounded-full bg-[#E63946]/20 text-[#E63946] text-xs font-bold uppercase tracking-wider mb-3">
+      Suscripción Inactiva
+    </span>
+    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
+      Periodo de prueba de 15 días finalizado
+    </h2>
+    <p class="text-[#B0B0B0] text-sm sm:text-base leading-relaxed mb-6">
+      Para mantener tu tienda y servicio activos en <strong class="text-white">ZONA 3</strong>, renueva tu suscripción ingresando tu código de autorización de pago o contacta con administración.
+    </p>
+
+    <div class="bg-[#1A1A1A] border border-white/10 rounded-2xl p-4 mb-5 text-left">
+      <label for="lock-code-input" class="block text-xs font-semibold uppercase tracking-wider text-[#D4A359] mb-2">
+        Código de Autorización / Renovación
+      </label>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="lock-code-input"
+          placeholder="Ej. ZONA3-PRO-2026 o RENOVAR30"
+          class="flex-1 bg-[#242424] border border-white/15 focus:border-[#D4A359] rounded-xl px-4 py-3 text-sm text-white placeholder-[#777] outline-none uppercase"
+        />
+        <button
+          onclick="activateSubscriptionFromLock()"
+          class="bg-gradient-to-r from-[#D4A359] to-[#F97316] hover:opacity-95 text-[#1A1A1A] font-bold px-5 py-3 rounded-xl text-sm transition cursor-pointer whitespace-nowrap"
+        >
+          <i class="fa-solid fa-key mr-1.5"></i> Activar Tienda
+        </button>
+      </div>
+      <p id="lock-feedback" class="text-xs mt-2 hidden"></p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a
+        href="https://wa.me/50245329298?text=Hola%20ZONA%203%2C%20necesito%20renovar%20la%20suscripci%C3%B3n%20de%20mi%20cat%C3%A1logo%20digital."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-[#111] font-bold px-5 py-3 rounded-xl text-sm transition"
+      >
+        <i class="fa-brands fa-whatsapp text-lg"></i> Contactar Soporte / Admin
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="bg-gradient-to-r from-[#141414] via-[#221d16] to-[#141414] border-b border-[#D4A359]/30 text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2 text-center lg:text-left">
+    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-[#E5E5E5]">
+      <span class="inline-flex items-center gap-1.5 font-medium text-[#D4A359]">
+        <i class="fa-solid fa-motorcycle"></i>
+        <span>Servicio a domicilio por orden de llegada</span>
+      </span>
+      <span class="hidden sm:inline text-white/25">|</span>
+      <span class="inline-flex items-center gap-1.5">
+        <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
+        <span>Pedidos WhatsApp: <strong class="text-white">+502 4532-9298</strong> <em class="text-[#B0B0B0] not-italic">(Solo mensajes, no se atienden llamadas)</em></span>
+      </span>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs text-[#B0B0B0]">
+      <span class="bg-[#242424] border border-white/10 px-2.5 py-1 rounded-full">
+        <i class="fa-solid fa-money-bill-wave text-[#D4A359] mr-1"></i> Efectivo
+      </span>
+      <span class="bg-[#242424] border border-white/10 px-2.5 py-1 rounded-full">
+        <i class="fa-solid fa-building-columns text-[#D4A359] mr-1"></i> Transferencia (pedir cuenta por WA)
+      </span>
+      <span class="bg-[#242424] border border-[#F97316]/40 text-[#F97316] px-2.5 py-1 rounded-full font-medium">
+        <i class="fa-solid fa-credit-card mr-1"></i> Tarjeta (avisar con anticipación)
+      </span>
+    </div>
+  </div>
+</div>
+
+<div id="loyalty-top-banner" class="hidden bg-[#D4A359]/15 border-b border-[#D4A359]/40">
+  <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="w-8 h-8 rounded-xl bg-[#D4A359] text-[#1A1A1A] flex items-center justify-center font-bold shrink-0">
+        <i class="fa-solid fa-star"></i>
+      </span>
+      <div>
+        <span class="font-bold text-[#D4A359]">¡Hola de nuevo, <span id="loyalty-customer-name">Cliente Frecuente</span>!</span>
+        <span class="text-[#E5E5E5] block sm:inline sm:ml-1">Tienes tus datos y pedido favorito guardados.</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        onclick="loadSavedOrder(true)"
+        class="bg-[#D4A359] hover:bg-[#E6BC7A] text-[#1A1A1A] font-bold text-xs px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5 shadow"
+      >
+        <i class="fa-solid fa-bolt"></i> Cargar mi pedido guardado
+      </button>
+      <button
+        onclick="loadSavedOrder(false)"
+        class="bg-[#242424] hover:bg-[#2A2A2A] border border-white/15 text-white font-medium text-xs px-3 py-2 rounded-xl transition cursor-pointer"
+        title="Rellenar solo mis datos de envío"
+      >
+        Solo mis datos
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 bg-[#1A1A1A]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#D4A359] via-[#b8863b] to-[#F97316] p-0.5 shadow-lg gold-glow shrink-0">
+        <div class="w-full h-full bg-[#1A1A1A] rounded-[14px] flex flex-col items-center justify-center">
+          <span class="font-display font-black text-base sm:text-lg tracking-tighter text-[#D4A359] leading-none">Z3</span>
+          <span class="text-[9px] font-bold tracking-widest text-white uppercase mt-0.5">ZONA 3</span>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-display font-black text-xl sm:text-2xl tracking-tight text-white">ZONA 3</h1>
+          <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D4A359]/15 text-[#D4A359] border border-[#D4A359]/30">
+            <i class="fa-solid fa-location-dot"></i> Santiago Sacatepéquez
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-[#D4A359] italic">
+          "Zona 3: donde el antojo se hace sabor"
+        </p>
+        <p class="text-[11px] text-[#B0B0B0] hidden sm:block">
+          A cuadra y media del Mercado Principal de Santiago Sacatepéquez, Guatemala.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 w-full md:w-auto flex-1 md:max-w-md justify-end">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B0B0B0] text-sm"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar hamburguesa, crepa, ingrediente..."
+          class="w-full bg-[#242424] border border-white/10 focus:border-[#D4A359] rounded-2xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-[#888] outline-none transition"
+        />
+        <button
+          id="clear-search-btn"
+          onclick="clearSearch()"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#B0B0B0] hover:text-white text-xs cursor-pointer"
+          title="Limpiar búsqueda"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <button
+        onclick="toggleCartDrawer(true)"
+        class="relative bg-gradient-to-r from-[#E63946] to-[#F97316] hover:brightness-110 text-white font-bold px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2.5 transition cursor-pointer shrink-0"
+      >
+        <i class="fa-solid fa-bag-shopping text-lg"></i>
+        <div class="text-left leading-tight">
+          <span class="block text-[10px] uppercase tracking-wider opacity-90">Mi Pedido</span>
+          <span id="header-cart-total" class="font-display text-sm font-extrabold">Q0.00</span>
+        </div>
+        <span
+          id="header-cart-count"
+          class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#D4A359] text-[#1A1A1A] font-display font-black text-xs flex items-center justify-center border-2 border-[#1A1A1A]"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="border-t border-white/10 bg-[#161616]">
+    <div class="max-w-7xl mx-auto px-4">
+      <div id="main-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5"></div>
+    </div>
+  </nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 pb-28">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <h2 id="current-category-title" class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Hamburguesas
+        </h2>
+        <span id="products-count-badge" class="px-3 py-1 rounded-full bg-[#242424] border border-white/10 text-xs font-semibold text-[#D4A359]">
+          18 productos
+        </span>
+      </div>
+      <p id="current-category-subtitle" class="text-xs sm:text-sm text-[#B0B0B0] mt-1">
+        Explora nuestras especialidades preparadas al momento con ingredientes frescos.
+      </p>
+    </div>
+
+    <div id="subcategory-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+  </div>
+
+  <div id="category-alert-banner" class="hidden mb-6 bg-[#D4A359]/10 border-l-4 border-[#D4A359] rounded-r-2xl p-4 flex items-start gap-3">
+    <i class="fa-solid fa-circle-info text-[#D4A359] text-lg mt-0.5"></i>
+    <div>
+      <p id="category-alert-text" class="text-sm font-semibold text-white"></p>
+      <p class="text-xs text-[#B0B0B0] mt-0.5">Selecciona cualquier producto para agregarlo a tu pedido o personalizar tu combo.</p>
+    </div>
+  </div>
+
+  <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+  <div id="empty-search-state" class="hidden text-center py-16 bg-[#242424] rounded-3xl border border-white/10">
+    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#1A1A1A] flex items-center justify-center text-[#D4A359] text-2xl">
+      <i class="fa-solid fa-burger"></i>
+    </div>
+    <h3 class="font-heading text-xl font-bold text-white mb-1">No encontramos ese antojo</h3>
+    <p class="text-sm text-[#B0B0B0] mb-5">Intenta buscar con otro nombre o ingrediente, o explora nuestras categorías.</p>
+    <button
+      onclick="clearSearch()"
+      class="bg-[#D4A359] hover:bg-[#E6BC7A] text-[#1A1A1A] font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer"
+    >
+      Ver todo el menú
+    </button>
+  </div>
+</main>
+
+<div id="mobile-floating-cart" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+  <button
+    onclick="toggleCartDrawer(true)"
+    class="w-full bg-gradient-to-r from-[#E63946] to-[#F97316] text-white font-bold py-3.5 px-5 rounded-2xl shadow-2xl flex items-center justify-between border border-white/20"
+  >
+    <div class="flex items-center gap-3">
+      <span id="mobile-cart-badge" class="w-7 h-7 rounded-full bg-[#1A1A1A] text-[#D4A359] font-display font-black text-xs flex items-center justify-center">
+        0
+      </span>
+      <span class="text-sm">Ver mi pedido</span>
+    </div>
+    <span id="mobile-cart-total" class="font-display font-extrabold text-base">Q0.00</span>
+  </button>
+</div>
+
+<footer class="bg-[#141414] border-t border-white/10 text-sm text-[#B0B0B0]">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-9 h-9 rounded-xl bg-[#D4A359] text-[#1A1A1A] font-display font-black flex items-center justify-center">Z3</span>
+        <span class="font-display font-extrabold text-xl text-white">ZONA 3</span>
+      </div>
+      <p class="text-[#D4A359] font-medium italic mb-2">"Zona 3: donde el antojo se hace sabor"</p>
+      <p class="text-xs leading-relaxed mb-3">
+        Comida rápida, antojitos, cafetería y postres preparados al instante con el mejor sazón de Santiago Sacatepéquez.
+      </p>
+      <p class="text-xs text-white flex items-start gap-2">
+        <i class="fa-solid fa-location-dot text-[#E63946] mt-0.5"></i>
+        <span>A cuadra y media del Mercado Principal de Santiago Sacatepéquez, Guatemala.</span>
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-heading font-bold text-white uppercase tracking-wider text-xs mb-3 text-[#D4A359]">
+        Políticas de Servicio y Pago
+      </h3>
+      <ul class="space-y-2 text-xs">
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-motorcycle text-[#D4A359] mt-0.5"></i>
+          <span><strong class="text-white">Servicio a domicilio:</strong> Disponible vía WhatsApp al 4532-9298. Se atiende por orden de llegada.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-money-bill-wave text-[#D4A359] mt-0.5"></i>
+          <span><strong class="text-white">Efectivo:</strong> Pago contra entrega o en local.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-building-columns text-[#D4A359] mt-0.5"></i>
+          <span><strong class="text-white">Depósito / Transferencia:</strong> Solicitar número de cuenta por WhatsApp.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-credit-card text-[#F97316] mt-0.5"></i>
+          <span><strong class="text-white">POS:</strong> Indicar con anticipación si pagarás con tarjeta.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex flex-col justify-between">
+      <div>
+        <h3 class="font-heading font-bold text-white uppercase tracking-wider text-xs mb-3 text-[#D4A359]">
+          Pedidos Directos
+        </h3>
+        <a
+          href="https://wa.me/50245329298"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-white px-4 py-3 rounded-2xl transition mb-2"
+        >
+          <i class="fa-brands fa-whatsapp text-[#25D366] text-2xl"></i>
+          <div>
+            <span class="block font-bold text-sm">+502 4532-9298</span>
+            <span class="block text-[11px] text-[#B0B0B0]">Solo mensajes de WhatsApp (no llamadas)</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between">
+        <span class="text-[11px] text-[#777]">© 2026 ZONA 3 Guatemala</span>
+        <button
+          onclick="openSubscriptionModal()"
+          class="text-xs text-[#D4A359] hover:text-[#E6BC7A] underline underline-offset-4 flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Estado de Suscripción / Renovar Plan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="options-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-[#242424] border border-white/15 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="p-5 border-b border-white/10 flex items-start justify-between gap-3 bg-[#1E1E1E]">
+      <div>
+        <span id="modal-product-subcat" class="inline-block px-2.5 py-0.5 rounded-full bg-[#D4A359]/20 text-[#D4A359] text-[11px] font-bold uppercase tracking-wider mb-1">
+          Personaliza tu elección
+        </span>
+        <h3 id="modal-product-name" class="font-display text-xl font-extrabold text-white">Nombre del Producto</h3>
+        <p id="modal-product-desc" class="text-xs text-[#B0B0B0] mt-1"></p>
+      </div>
+      <button
+        onclick="closeOptionsModal()"
+        class="w-9 h-9 rounded-xl bg-[#2A2A2A] hover:bg-[#E63946] text-white flex items-center justify-center transition cursor-pointer shrink-0"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="modal-options-container" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+
+    <div class="p-5 border-t border-white/10 bg-[#1E1E1E] flex items-center justify-between gap-4">
+      <div>
+        <span class="block text-[11px] text-[#B0B0B0]">Precio unitario</span>
+        <span id="modal-product-price" class="font-display text-2xl font-black text-[#F97316]">Q0.00</span>
+      </div>
+      <button
+        onclick="confirmModalSelection()"
+        class="flex-1 bg-gradient-to-r from-[#E63946] to-[#F97316] hover:brightness-110 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
+      >
+        <i class="fa-solid fa-cart-plus"></i>
+        <span>Agregar al Pedido</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer(false)"></div>
+<aside
+  id="cart-drawer"
+  class="fixed top-0 right-0 z-50 h-full w-full max-w-xl bg-[#1A1A1A] border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+>
+  <div class="p-4 sm:p-5 bg-[#242424] border-b border-white/10 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E63946] to-[#F97316] flex items-center justify-center text-white text-lg">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+      <div>
+        <h2 class="font-display text-lg sm:text-xl font-extrabold text-white">Tu Pedido en ZONA 3</h2>
+        <p class="text-xs text-[#B0B0B0]">Orden cronológico de selección</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        id="drawer-load-loyalty-btn"
+        onclick="loadSavedOrder(true)"
+        class="hidden bg-[#D4A359]/20 hover:bg-[#D4A359] text-[#D4A359] hover:text-[#1A1A1A] border border-[#D4A359]/40 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+        title="Cargar mi pedido guardado"
+      >
+        <i class="fa-solid fa-star mr-1"></i> Favorito
+      </button>
+      <button
+        onclick="toggleCartDrawer(false)"
+        class="w-9 h-9 rounded-xl bg-[#1A1A1A] hover:bg-[#E63946] text-white flex items-center justify-center transition cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#D4A359]">
+          1. Artículos Seleccionados (<span id="drawer-items-count">0</span>)
+        </h3>
+        <button
+          id="clear-cart-btn"
+          onclick="clearCart()"
+          class="hidden text-xs text-[#E63946] hover:underline cursor-pointer"
+        >
+          Vaciar carrito
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="space-y-3"></div>
+
+      <div id="empty-cart-message" class="bg-[#242424] border border-white/10 rounded-2xl p-6 text-center">
+        <i class="fa-solid fa-utensils text-3xl text-[#D4A359] mb-2"></i>
+        <p class="font-semibold text-white text-sm">Tu carrito aún está vacío</p>
+        <p class="text-xs text-[#B0B0B0] mt-1">Agrega hamburguesas, hot dogs, antojitos, postres o bebidas del catálogo.</p>
+      </div>
+    </div>
+
+    <div id="cart-summary-box" class="hidden bg-[#242424] border border-[#D4A359]/30 rounded-2xl p-4 space-y-2">
+      <div class="flex justify-between text-xs text-[#B0B0B0]">
+        <span>Subtotal de productos</span>
+        <span id="cart-subtotal" class="text-white font-semibold">Q0.00</span>
+      </div>
+      <div class="flex justify-between text-xs text-[#B0B0B0]">
+        <span>Servicio a domicilio (Santiago Sacatepéquez)</span>
+        <span class="text-[#D4A359] font-medium">Por orden de llegada</span>
+      </div>
+      <div class="border-t border-white/10 pt-2 flex justify-between items-center">
+        <span class="font-heading font-bold text-base text-white">TOTAL A PAGAR</span>
+        <span id="cart-total" class="font-display font-black text-2xl text-[#F97316]">Q0.00</span>
+      </div>
+    </div>
+
+    <div class="bg-[#242424]/80 border border-white/10 rounded-2xl p-3.5 text-xs text-[#B0B0B0] space-y-1.5">
+      <p class="font-bold text-[#D4A359] flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-exclamation"></i> Políticas importantes de pedido:
+      </p>
+      <p>• <strong class="text-white">Domicilio:</strong> Vía WhatsApp al 4532-9298 (solo mensajes, no llamadas). Se atiende por orden de llegada.</p>
+      <p>• <strong class="text-white">Pagos:</strong> Efectivo, Transferencia (pedir cuenta por WhatsApp) o Tarjeta (avisar con anticipación).</p>
+    </div>
+
+    <form id="checkout-form" onsubmit="submitOrderToWhatsApp(event)" class="bg-[#242424] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+      <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-[#D4A359] border-b border-white/10 pb-2">
+        2. Datos de Entrega y Pago
+      </h3>
+
+      <div>
+        <label for="cust-name" class="block text-xs font-semibold text-white mb-1">
+          Nombre completo <span class="text-[#E63946]">*</span>
+        </label>
+        <input
+          type="text"
+          id="cust-name"
+          required
+          placeholder="Ej. María Fernanda López"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#777] outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="cust-phone" class="block text-xs font-semibold text-white mb-1">
+          Teléfono / WhatsApp de contacto <span class="text-[#E63946]">*</span>
+        </label>
+        <input
+          type="tel"
+          id="cust-phone"
+          required
+          placeholder="Ej. 5512-3456"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#777] outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="cust-address" class="block text-xs font-semibold text-white mb-1">
+          Dirección exacta de entrega en Santiago Sacatepéquez <span class="text-[#E63946]">*</span>
+        </label>
+        <input
+          type="text"
+          id="cust-address"
+          required
+          placeholder="Ej. 3ra Calle 4-25 Zona 2, Santiago Sacatepéquez"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#777] outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="cust-reference" class="block text-xs font-semibold text-white mb-1">
+          Referencia de ubicación <span class="text-[#E63946]">*</span>
+        </label>
+        <input
+          type="text"
+          id="cust-reference"
+          required
+          placeholder="Ej. Casa de portón negro frente a tienda La Bendición"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#777] outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="cust-payment" class="block text-xs font-semibold text-white mb-1">
+          Método de pago <span class="text-[#E63946]">*</span>
+        </label>
+        <select
+          id="cust-payment"
+          required
+          onchange="handlePaymentMethodChange(this.value)"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
+        >
+          <option value="Efectivo">Efectivo</option>
+          <option value="Depósito / Transferencia bancaria">Depósito / Transferencia bancaria</option>
+          <option value="Tarjeta de débito o crédito">Tarjeta de débito o crédito</option>
+        </select>
+
+        <div id="payment-dynamic-alert" class="hidden mt-2.5 p-3 rounded-xl text-xs"></div>
+      </div>
+
+      <div>
+        <label for="cust-email" class="block text-xs font-semibold text-[#B0B0B0] mb-1">
+          Correo electrónico (Opcional)
+        </label>
+        <input
+          type="email"
+          id="cust-email"
+          placeholder="ejemplo@correo.com"
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-[#777] outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="cust-notes" class="block text-xs font-semibold text-[#B0B0B0] mb-1">
+          Notas adicionales (Opcional)
+        </label>
+        <textarea
+          id="cust-notes"
+          rows="2"
+          placeholder="Ej. Sin cebolla caramelizada, con extra picante, cambio para Q100..."
+          class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2 text-sm text-white placeholder-[#777] outline-none resize-none"
+        ></textarea>
+      </div>
+
+      <div class="bg-[#1A1A1A] border border-[#D4A359]/30 rounded-xl p-3 flex items-start gap-3">
+        <input
+          type="checkbox"
+          id="save-loyalty-checkbox"
+          checked
+          class="mt-1 w-4 h-4 accent-[#D4A359] rounded cursor-pointer"
+        />
+        <label for="save-loyalty-checkbox" class="text-xs text-[#E5E5E5] cursor-pointer leading-relaxed">
+          <strong class="text-[#D4A359] block">Guardar para una próxima compra</strong>
+          Guarda mis datos de envío y este pedido favorito en mi dispositivo para pedir con un solo clic la próxima vez.
+        </label>
+      </div>
+
+      <p id="checkout-error-msg" class="hidden text-xs text-[#E63946] font-semibold bg-[#E63946]/10 border border-[#E63946]/30 rounded-xl p-3"></p>
+
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-[#25D366] to-[#1ebe5d] hover:brightness-105 text-[#111111] font-display font-extrabold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition cursor-pointer"
+      >
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Enviar Pedido por WhatsApp</span>
+      </button>
+    </form>
+  </div>
+</aside>
+
+<div id="subscription-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-[#242424] border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-[#D4A359]/20 text-[#D4A359] flex items-center justify-center text-lg">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-white">Suscripción ZONA 3</h3>
+          <p class="text-xs text-[#B0B0B0]">Control de licencia del catálogo</p>
+        </div>
+      </div>
+      <button
+        onclick="closeSubscriptionModal()"
+        class="w-8 h-8 rounded-xl bg-[#1A1A1A] hover:bg-[#E63946] text-white flex items-center justify-center transition cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="bg-[#1A1A1A] border border-white/10 rounded-2xl p-4 mb-4">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs text-[#B0B0B0]">Estado actual:</span>
+        <span id="sub-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#25D366]/20 text-[#25D366]">
+          Prueba Gratuita Activa
+        </span>
+      </div>
+      <div class="flex items-baseline justify-between mt-2">
+        <span class="text-xs text-[#B0B0B0]">Vigencia restante:</span>
+        <span id="sub-days-remaining" class="font-display text-2xl font-black text-[#D4A359]">15 días</span>
+      </div>
+      <p id="sub-expiry-date" class="text-[11px] text-[#777] mt-1 text-right"></p>
+    </div>
+
+    <div class="space-y-2 mb-4">
+      <label for="modal-sub-code" class="block text-xs font-semibold text-white">
+        Ingresar código de autorización de pago:
+      </label>
+      <div class="flex gap-2">
+        <input
+          type="text"
+          id="modal-sub-code"
+          placeholder="Ej. ZONA3-PRO-2026 o RENOVAR30"
+          class="flex-1 bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-xs text-white uppercase outline-none"
+        />
+        <button
+          onclick="activateSubscriptionFromModal()"
+          class="bg-[#D4A359] hover:bg-[#E6BC7A] text-[#1A1A1A] font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer"
+        >
+          Aplicar
+        </button>
+      </div>
+      <p id="modal-sub-feedback" class="text-xs hidden"></p>
+    </div>
+
+    <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <button
+        onclick="simulateSubscriptionExpiration()"
+        class="w-full sm:w-auto text-xs bg-[#E63946]/15 hover:bg-[#E63946]/25 text-[#E63946] border border-[#E63946]/30 px-3.5 py-2 rounded-xl font-semibold transition cursor-pointer"
+      >
+        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Simular expiración (Demo)
+      </button>
+      <button
+        onclick="resetTrial15Days()"
+        class="w-full sm:w-auto text-xs bg-[#2A2A2A] hover:bg-[#333] text-[#B0B0B0] px-3.5 py-2 rounded-xl transition cursor-pointer"
+      >
+        Reiniciar 15 días
+      </button>
+    </div>
+  </div>
+</div>
+
+<div
+  id="toast-notification"
+  class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#242424] border border-[#D4A359] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium"
+>
+  <i class="fa-solid fa-circle-check text-[#D4A359] text-lg"></i>
+  <span id="toast-message">Producto agregado al carrito</span>
+</div>
+
+<script>
+(function(){'use strict';document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,textarea,select'))e.preventDefault();},true);document.addEventListener('dragstart',function(e){e.preventDefault();},true);document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.keyCode||0;if(c===123||k==='f12'||(e.ctrlKey&&e.shiftKey&&(k==='i'||k==='j'||k==='c'||k==='k'))||(e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='c'))||(e.ctrlKey&&(k==='u'||k==='s'||k==='a'||k==='p'))||(e.metaKey&&(k==='u'||k==='s'))){e.preventDefault();e.stopPropagation();return false;}},true);var _dt=false, _tm=null;function _chk(){var w=(window.outerWidth-window.innerWidth)>160||(window.outerHeight-window.innerHeight)>160;if(w&&!_dt){_dt=true;var b=document.body;if(b){b.innerHTML='<div style="position:fixed;inset:0;background:#111111;color:#D4A359;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;text-align:center;padding:24px;z-index:999999;"><div><h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">ZONA 3 — Acceso Protegido</h2><p style="color:#B0B0B0;font-size:14px;">Cierra las herramientas de inspección para continuar navegando en el catálogo.</p></div></div>';}}else if(!w&&_dt){_dt=false;if(_tm)clearTimeout(_tm);_tm=setTimeout(function(){location.reload();},180);}}window.addEventListener('resize',_chk);setInterval(_chk,1200);})();
+const _m={a:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',b:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80',c:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80',d:'https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=800&q=80',e:'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80',f:'https://images.unsplash.com/photo-1610440042657-612c34d95e9f?auto=format&fit=crop&w=800&q=80',g:'https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=800&q=80',h:'https://images.unsplash.com/photo-1627054248949-21f77275a15f?auto=format&fit=crop&w=800&q=80',i:'https://images.unsplash.com/photo-1541214113241-21578d2d9b62?auto=format&fit=crop&w=800&q=80',j:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80',k:'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80',l:'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80',m:'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',n:'https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=800&q=80',o:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',p:'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80',q:'https://images.unsplash.com/photo-1504387432042-8aca549e4729?auto=format&fit=crop&w=800&q=80',r:'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80',s:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',t:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',u:'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80',v:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',w:'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',x:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'};
+const _z3Raw=[
+[1,'Hamburguesas','Clásicas','Smash',25,'Pan brioche, carne, queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_SMASH_P2]',_m.a,null,null],
+[2,'Hamburguesas','Clásicas','Hawaiana',25,'Pan brioche, carne, queso americano, piña, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_HAWAIANA_P2]',_m.a,null,null],
+[3,'Hamburguesas','Clásicas','Chicken Barbacoa',25,'Pan brioche, pollo con barbacoa, lechuga, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_CHICKEN_P2]',_m.d,null,null],
+[4,'Hamburguesas','Clásicas','Smash Bacon',30,'Pan brioche, tocino, carne, queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_BACON_P2]',_m.b,null,null],
+[5,'Hamburguesas','Clásicas','Doble Bacon',45,'Pan brioche, tocino, 2 tortas de carne, queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_DOBLE_BACON_P2]',_m.c,'No aplica para combo',null],
+[6,'Hamburguesas','Clásicas','Zona Smash',25,'Pan brioche, carne, queso americano, aderezo smash, pepinillos, cebolla caramelizada.','[IMG_HAMBURGUESA_ZONA_SMASH_P2]',_m.a,null,null],
+[7,'Hamburguesas','Clásicas','Smash Doble',45,'Pan brioche, 2 tortas de carne, doble queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_SMASH_DOBLE_P2]',_m.c,'No aplica para combo',null],
+[8,'Hamburguesas','Clásicas','Smash Cheesy',30,'Pan brioche, carne, queso americano, tocino, queso mozzarella, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_CHEESY_P2]',_m.b,null,null],
+[9,'Hamburguesas','Especiales','Torito',30,'Pan brioche, huevo estrellado, carne, queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_TORITO_P2]',_m.e,'Especial',null],
+[10,'Hamburguesas','Especiales','Monster',45,'Pan brioche, huevo estrellado, piña, tocino, 2 tortas de carne, queso americano, aderezo de la casa, cebolla caramelizada.','[IMG_HAMBURGUESA_MONSTER_P2]',_m.c,'No aplica para combo',null],
+[11,'Hamburguesas','Combos','Combo 1 (Hamburguesa Clásica)',35,'1 Hamburguesa Clásica (a elegir entre Smash, Hawaiana, Chicken Barbacoa, Smash Bacon, Zona Smash o Smash Cheesy) + Doritos + Gaseosa.','[IMG_COMBO_HAMB_1_P3]',_m.f,'Combo','combo_hamb_clasica_1'],
+[12,'Hamburguesas','Combos','Combo 2 (Hamburguesa Clásica)',40,'1 Hamburguesa Clásica + Nachos con queso + Gaseosa.','[IMG_COMBO_HAMB_2_P3]',_m.f,'Combo','combo_hamb_clasica_1'],
+[13,'Hamburguesas','Combos','Combo 3 (Hamburguesa Clásica)',45,'1 Hamburguesa Clásica + Papas fritas + Gaseosa.','[IMG_COMBO_HAMB_3_P3]',_m.f,'Combo','combo_hamb_clasica_1'],
+[14,'Hamburguesas','Combos','Combo 4 (Hamburguesa Especial)',50,'1 Hamburguesa Especial (Torito) + Doritos + Gaseosa.','[IMG_COMBO_HAMB_4_P3]',_m.e,'Combo Especial','combo_hamb_especial_1'],
+[15,'Hamburguesas','Combos','Combo 5 (Hamburguesa Especial)',55,'1 Hamburguesa Especial (Torito) + Nachos con queso + Gaseosa.','[IMG_COMBO_HAMB_5_P3]',_m.e,'Combo Especial','combo_hamb_especial_1'],
+[16,'Hamburguesas','Combos','Combo 6 (Hamburguesa Especial)',60,'1 Hamburguesa Especial (Torito) + Papas fritas + Gaseosa.','[IMG_COMBO_HAMB_6_P3]',_m.e,'Combo Especial','combo_hamb_especial_1'],
+[17,'Hamburguesas','Combos',"Combo Pa' Dos",60,'2 Hamburguesas Clásicas + 2 Doritos + 2 Gaseosas.','[IMG_COMBO_HAMB_PADOS_P3]',_m.f,'Para Compartir','combo_hamb_pados'],
+[18,'Hamburguesas','Combos','Combo Para Amigos',135,'4 Hamburguesas Clásicas + 4 Doritos + 4 Gaseosas.','[IMG_COMBO_HAMB_AMIGOS_P3]',_m.f,'Grupal','combo_hamb_amigos'],
+[19,'Hot Dogs','Clásicos','Hot Dog Americano',20,'Pan, cebolla caramelizada, salchicha envuelta en tocino, aderezos, queso cheddar.','[IMG_HOTDOG_AMERICANO_P4]',_m.g,null,null],
+[20,'Hot Dogs','Clásicos','Hot Dog Solo Carne',20,'Pan, carne, queso cheddar, cebolla caramelizada, aderezos.','[IMG_HOTDOG_SOLOCARNE_P4]',_m.g,null,null],
+[21,'Hot Dogs','Clásicos','Chilidog',25,'Pan, salchicha envuelta en tocino, chili, queso cheddar.','[IMG_HOTDOG_CHILIDOG_P4]',_m.h,null,null],
+[22,'Hot Dogs','Especiales','Cheesedog',25,'Pan, cebolla caramelizada, salchicha envuelta en tocino, aderezos, queso cheddar, costra de queso mozzarella.','[IMG_HOTDOG_CHEESEDOG_P4]',_m.g,'Especial',null],
+[23,'Hot Dogs','Especiales','Hawaiano',25,'Pan, cebolla caramelizada, salchicha envuelta en tocino, aderezos, queso cheddar, piña.','[IMG_HOTDOG_HAWAIANO_P4]',_m.g,'Especial',null],
+[24,'Hot Dogs','Especiales','Dogpizza',30,'Pan, cebolla caramelizada, salchicha envuelta en tocino, aderezos, queso cheddar, costra de queso mozzarella, pepperoni.','[IMG_HOTDOG_DOGPIZZA_P4]',_m.h,'No aplica en combos',null],
+[25,'Hot Dogs','Combos','Combo 1 (Hot Dog Clásico)',30,'1 Hot Dog Clásico + Gaseosa + Doritos.','[IMG_COMBO_HD_1_P5]',_m.i,'Combo','combo_hd_clasico_1'],
+[26,'Hot Dogs','Combos','Combo 2 (Hot Dog Clásico)',35,'1 Hot Dog Clásico + Gaseosa + Nachos con queso.','[IMG_COMBO_HD_2_P5]',_m.i,'Combo','combo_hd_clasico_1'],
+[27,'Hot Dogs','Combos','Combo 3 (Hot Dog Clásico)',40,'1 Hot Dog Clásico + Papas fritas + Gaseosa.','[IMG_COMBO_HD_3_P5]',_m.i,'Combo','combo_hd_clasico_1'],
+[28,'Hot Dogs','Combos','Combo 4 (Hot Dog Especial)',45,'1 Hot Dog Especial (Cheesedog o Hawaiano) + Doritos + Gaseosa.','[IMG_COMBO_HD_4_P5]',_m.i,'Combo Especial','combo_hd_especial_1'],
+[29,'Hot Dogs','Combos','Combo 5 (Hot Dog Especial)',50,'1 Hot Dog Especial (Cheesedog o Hawaiano) + Gaseosa + Nachos con queso.','[IMG_COMBO_HD_5_P5]',_m.i,'Combo Especial','combo_hd_especial_1'],
+[30,'Hot Dogs','Combos','Combo 6 (Hot Dog Especial)',55,'1 Hot Dog Especial (Cheesedog o Hawaiano) + Papas fritas + Gaseosa.','[IMG_COMBO_HD_6_P5]',_m.i,'Combo Especial','combo_hd_especial_1'],
+[31,'Hot Dogs','Combos',"Combo Pa' Dos (Hot Dogs)",50,'2 Hot Dogs Americanos + 2 Doritos + 2 Gaseosas.','[IMG_COMBO_HD_PADOS_P5]',_m.i,'Para Compartir','combo_hd_pados'],
+[32,'Hot Dogs','Combos','Combo Para Amigos (Hot Dogs)',115,'4 Hot Dogs Americanos + 4 Doritos + 4 Gaseosas.','[IMG_COMBO_HD_AMIGOS_P5]',_m.i,'Grupal','combo_hd_amigos'],
+[33,'Papas y Antojitos','Porciones de Papas','Papas Clásicas',10,'Salsa, mayonesa, mostaza, picante.','[IMG_PAPAS_CLASICAS_P6]',_m.j,null,null],
+[34,'Papas y Antojitos','Porciones de Papas','Papas con Queso',15,'Queso cheddar, aderezo de la casa.','[IMG_PAPAS_QUESO_P6]',_m.k,null,null],
+[35,'Papas y Antojitos','Porciones de Papas','Espiropapa',10,'Salsa, mayonesa, mostaza, picante.','[IMG_ESPIROPAPA_P6]',_m.j,null,null],
+[36,'Papas y Antojitos','Porciones de Papas','Salchipapas',25,'Salchicha, papas fritas, salsa, mayonesa, mostaza, picante.','[IMG_SALCHIPAPAS_P6]',_m.k,null,null],
+[37,'Papas y Antojitos','Porciones de Papas','Chilipapas',30,'Papas fritas, chili, queso cheddar, aderezos.','[IMG_CHILIPAPAS_P6]',_m.k,null,null],
+[38,'Papas y Antojitos','Zona de Antojitos','Sándwich de Pollo',25,'Pollo frito, lechuga, cebolla caramelizada, aderezos, queso mozzarella.','[IMG_SANDWICH_POLLO_P7]',_m.m,null,null],
+[39,'Papas y Antojitos','Zona de Antojitos','Sándwich de Carne',25,'Carne, cebolla caramelizada, queso mozzarella, aderezos.','[IMG_SANDWICH_CARNE_P7]',_m.m,null,null],
+[40,'Papas y Antojitos','Zona de Antojitos','Nachos Preparados',25,'Nachos, queso cheddar, chili, aderezos.','[IMG_NACHOS_PREPARADOS_P7]',_m.l,null,null],
+[41,'Papas y Antojitos','Zona de Antojitos','Quesadillas',20,'2 tortillas de harina, queso mozzarella, aderezos.','[IMG_QUESADILLAS_P7]',_m.n,null,null],
+[42,'Papas y Antojitos','Zona de Antojitos','Sándwich de Chorizo',25,'Chorizo, queso mozzarella, lechuga, aderezos.','[IMG_SANDWICH_CHORIZO_P7]',_m.m,null,null],
+[43,'Papas y Antojitos','Zona de Antojitos','Croissant de Jamón y Queso',20,'Croissant, queso mozzarella, jamón, huevo, aderezos.','[IMG_CROISSANT_JAMON_P7]',_m.o,null,null],
+[44,'Papas y Antojitos','Zona de Antojitos','Quesohamburguesa',20,'Tortilla/pan con carne, chorizo, queso americano, cebolla caramelizada, aderezos.','[IMG_QUESOHAMBURGUESA_P7]',_m.n,null,null],
+[45,'Postres y Crepas','Wafles y Postres','Wafle Clásico',20,'Nutella, fruta, topping y jarabe.','[IMG_WAFLE_CLASICO_P8]',_m.p,null,null],
+[46,'Postres y Crepas','Wafles y Postres','Wafle Especial',25,'Nutella, fruta, jarabe y topping, bola de helado.','[IMG_WAFLE_ESPECIAL_P8]',_m.p,null,null],
+[47,'Postres y Crepas','Wafles y Postres','Wafle Berry',25,'Fresas, crema especial, nutella, jarabe y topping.','[IMG_WAFLE_BERRY_P8]',_m.q,null,null],
+[48,'Postres y Crepas','Wafles y Postres','Zona Berry',30,'Fresas, nutella, crema especial, jarabe y topping.','[IMG_ZONA_BERRY_P8]',_m.q,null,null],
+[49,'Postres y Crepas','Wafles y Postres','Berry Mix',30,'Fresas, melocotón, nutella, crema especial, jarabe y topping.','[IMG_BERRY_MIX_P8]',_m.q,null,null],
+[50,'Postres y Crepas','Wafles y Postres','Café + Postre',10,'Café caliente acompañado de croissant/postre del día.','[IMG_CAFE_POSTRE_P8]',_m.t,'Promoción',null],
+[51,'Postres y Crepas','Wafles y Postres','Cocoa + Postre',10,'Cocoa caliente acompañada de postre del día.','[IMG_COCOA_POSTRE_P8]',_m.u,'Promoción',null],
+[52,'Postres y Crepas','Wafles y Postres','Obleas',8,'Obleas tradicionales dulces.','[IMG_OBLEAS_P8]',_m.p,null,null],
+[53,'Postres y Crepas','Crepas','Combo de Nutella',20,'Crepa rellena de Nutella + Café.','[IMG_CREPA_COMBO_NUTELLA_P9]',_m.r,'Combo',null],
+[54,'Postres y Crepas','Crepas','Crepa de 1 Fruta',25,'A elegir entre fresa, banano o melocotón + relleno de Nutella o dulce de leche.','[IMG_CREPA_1_FRUTA_P9]',_m.r,'Personalizable','crepa_1_fruta'],
+[55,'Postres y Crepas','Crepas','Crepa Mixta',30,'Fresa, banano y melocotón + relleno de Nutella o dulce de leche.','[IMG_CREPA_MIXTA_P9]',_m.r,'Personalizable','crepa_mixta'],
+[56,'Postres y Crepas','Crepas','Crepa Berry',30,'Nutella, fresas, crema especial.','[IMG_CREPA_BERRY_P9]',_m.r,null,null],
+[57,'Postres y Crepas','Crepas','Extra: Helado para Crepa',5,'Agrégale una bola de helado a tu crepa favorita.','[IMG_EXTRA_HELADO_P9]',_m.s,'Extra',null],
+[58,'Bebidas','Calientes','Café Simple',5,'Café negro recién preparado.','[IMG_CAFE_SIMPLE_P10]',_m.t,null,null],
+[59,'Bebidas','Calientes','Café con Cremora',10,'Café caliente con cremora.','[IMG_CAFE_CREMORA_P10]',_m.t,null,null],
+[60,'Bebidas','Calientes','Té Caliente',10,'Infusión de té caliente.','[IMG_TE_CALIENTE_P10]',_m.t,null,null],
+[61,'Bebidas','Calientes','Cocoa con Leche',15,'Bebida caliente de cocoa con leche y malvaviscos.','[IMG_COCOA_LECHE_P10]',_m.u,null,null],
+[62,'Bebidas','Frías','Gaseosas',8,'Coca-Cola, Fanta, Sprite (en lata).','[IMG_GASEOSAS_P10]',_m.v,'Elegir sabor','gaseosa_individual'],
+[63,'Bebidas','Frías','Licuado con Agua',10,'Licuado de fruta natural a base de agua.','[IMG_LICUADO_AGUA_P10]',_m.w,'Elegir fruta','licuado'],
+[64,'Bebidas','Frías','Licuado con Leche',15,'Licuado cremoso de fruta natural con leche.','[IMG_LICUADO_LECHE_P10]',_m.w,'Elegir fruta','licuado'],
+[65,'Bebidas','Frías','Soda Boom',15,'Bebida refrescante saborizada con hielo.','[IMG_SODA_BOOM_P10]',_m.v,null,null],
+[66,'Bebidas','Frías','Café Frío',15,'Café frío con crema batida y jarabe de chocolate.','[IMG_CAFE_FRIO_P10]',_m.x,null,null],
+[67,'Bebidas','Frías','Cremita (Tamaño Pequeño)',10,'Bebida fría cremosa con crema batida.','[IMG_CREMITA_10_P10]',_m.x,null,null],
+[68,'Bebidas','Frías','Cremita (Tamaño Grande)',15,'Bebida fría cremosa con crema batida (porción grande).','[IMG_CREMITA_15_P10]',_m.x,null,null]
+];
+const CATALOG=_z3Raw.map(function(r){return{id:r[0],category:r[1],subcategory:r[2],name:r[3],price:r[4],description:r[5],imgRef:r[6],image:r[7],badge:r[8],configType:r[9]};});
+const NAVIGATION_CONFIG=[
+{id:'Hamburguesas',icon:'fa-burger',subcategories:['Todas','Clásicas','Especiales','Combos'],subtitle:'Hamburguesas artesanales en pan brioche con cebolla caramelizada y aderezo de la casa.',alertNote:'Nota importante: Las hamburguesas de Q45.00 (Doble Bacon, Smash Doble y Monster) no aplican para combo.'},
+{id:'Hot Dogs',icon:'fa-hotdog',subcategories:['Todas','Clásicos','Especiales','Combos'],subtitle:'Salchichas envueltas en tocino, queso fundido y combinaciones únicas.',alertNote:'Nota importante: Los combos con Hot Dog Especial no incluyen el Dogpizza (solo aplican Cheesedog o Hawaiano).'},
+{id:'Papas y Antojitos',icon:'fa-french-fries',fallbackIcon:'fa-utensils',subcategories:['Todas','Porciones de Papas','Zona de Antojitos'],subtitle:'Porciones generosas de papas, nachos preparados, sándwiches, quesadillas y más.',alertNote:null},
+{id:'Postres y Crepas',icon:'fa-ice-cream',subcategories:['Todas','Wafles y Postres','Crepas'],subtitle:'El toque dulce perfecto con Nutella, frutas frescas, crema especial y helado.',alertNote:null},
+{id:'Bebidas',icon:'fa-mug-hot',subcategories:['Todas','Calientes','Frías'],subtitle:'Café recién preparado, licuados naturales, gaseosas y nuestras cremitas especiales.',alertNote:null}
+];
+const CLASSIC_BURGERS_OPTIONS=['Smash','Hawaiana','Chicken Barbacoa','Smash Bacon','Zona Smash','Smash Cheesy'];
+const CLASSIC_HOTDOGS_OPTIONS=['Hot Dog Americano','Hot Dog Solo Carne','Chilidog'];
+const SPECIAL_HOTDOGS_OPTIONS=['Cheesedog','Hawaiano'];
+const SODA_FLAVORS=['Coca-Cola','Fanta','Sprite'];
+const CREPE_FRUITS=['Fresa','Banano','Melocotón'];
+const CREPE_FILLINGS=['Nutella','Dulce de leche'];
+const SMOOTHIE_FRUITS=['Fresa','Banano','Melocotón','Piña','Papaya','Mora'];
+let state={activeCategory:'Hamburguesas',activeSubcategory:'Todas',searchQuery:'',cart:[],modalProduct:null};
+const STORAGE_KEYS={CART:'zona3_cart_v1',LOYALTY:'zona3_loyalty_v1',SUBSCRIPTION:'zona3_subscription_v1'};
+document.addEventListener('DOMContentLoaded',function(){initSubscriptionSystem();loadCartFromStorage();checkLoyaltyBanner();renderMainTabs();renderSubcategoryPills();renderProducts();updateCartUI();handlePaymentMethodChange(document.getElementById('cust-payment').value);});
+const VALID_ACTIVATION_CODES={'ZONA3-PRO-2026':365,'RENOVAR30':30,'ZONA3-30':30,'ADMIN2026':365};
+function initSubscriptionSystem(){let subData=JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBSCRIPTION));const now=Date.now();const fifteenDaysMs=15*24*60*60*1000;if(!subData){subData={startDate:now,expiresAt:now+fifteenDaysMs,planName:'Prueba Gratuita (15 días)'};localStorage.setItem(STORAGE_KEYS.SUBSCRIPTION,JSON.stringify(subData));}evaluateSubscriptionStatus(subData);}
+function evaluateSubscriptionStatus(subData){const now=Date.now();const msRemaining=subData.expiresAt-now;const daysRemaining=Math.max(0,Math.ceil(msRemaining/(1000*60*60*24)));const lockScreen=document.getElementById('subscription-lock-screen');const statusBadge=document.getElementById('sub-status-badge');const daysText=document.getElementById('sub-days-remaining');const expiryDateText=document.getElementById('sub-expiry-date');const expDateFormatted=new Date(subData.expiresAt).toLocaleDateString('es-GT',{year:'numeric',month:'long',day:'numeric'});if(msRemaining<=0){lockScreen.classList.remove('hidden');document.body.classList.add('overflow-hidden');if(statusBadge){statusBadge.textContent='Suscripción Expirada';statusBadge.className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E63946]/20 text-[#E63946]';}if(daysText)daysText.textContent='0 días';if(expiryDateText)expiryDateText.textContent=`Venció el ${expDateFormatted}`;}else{lockScreen.classList.add('hidden');document.body.classList.remove('overflow-hidden');if(statusBadge){statusBadge.textContent=subData.planName||'Plan Activo';statusBadge.className='px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#25D366]/20 text-[#25D366]';}if(daysText)daysText.textContent=`${daysRemaining} ${daysRemaining===1?'día':'días'}`;if(expiryDateText)expiryDateText.textContent=`Vigente hasta el ${expDateFormatted}`;}}
+function applySubscriptionCode(rawCode,feedbackElId){const code=(rawCode||'').trim().toUpperCase();const feedbackEl=document.getElementById(feedbackElId);const daysToAdd=VALID_ACTIVATION_CODES[code];if(!daysToAdd){feedbackEl.textContent='Código inválido. Verifica con administración (ej. ZONA3-PRO-2026 o RENOVAR30).';feedbackEl.className='text-xs mt-2 text-[#E63946] font-semibold block';return false;}const now=Date.now();let subData=JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBSCRIPTION))||{startDate:now,expiresAt:now};const baseTime=Math.max(now,subData.expiresAt);subData.expiresAt=baseTime+daysToAdd*24*60*60*1000;subData.planName=daysToAdd>=365?'Plan Anual Activo':'Plan Mensual Activo (+30 días)';localStorage.setItem(STORAGE_KEYS.SUBSCRIPTION,JSON.stringify(subData));feedbackEl.textContent=`¡Código aceptado! Se han activado ${daysToAdd} días de servicio.`;feedbackEl.className='text-xs mt-2 text-[#25D366] font-semibold block';setTimeout(function(){evaluateSubscriptionStatus(subData);closeSubscriptionModal();showToast(`Suscripción renovada por ${daysToAdd} días`);},700);return true;}
+function activateSubscriptionFromLock(){const input=document.getElementById('lock-code-input');applySubscriptionCode(input.value,'lock-feedback');}
+function activateSubscriptionFromModal(){const input=document.getElementById('modal-sub-code');applySubscriptionCode(input.value,'modal-sub-feedback');}
+function simulateSubscriptionExpiration(){const subData={startDate:Date.now()-16*24*60*60*1000,expiresAt:Date.now()-1000,planName:'Prueba Gratuita Expirada'};localStorage.setItem(STORAGE_KEYS.SUBSCRIPTION,JSON.stringify(subData));closeSubscriptionModal();evaluateSubscriptionStatus(subData);}
+function resetTrial15Days(){const now=Date.now();const subData={startDate:now,expiresAt:now+15*24*60*60*1000,planName:'Prueba Gratuita (15 días)'};localStorage.setItem(STORAGE_KEYS.SUBSCRIPTION,JSON.stringify(subData));evaluateSubscriptionStatus(subData);showToast('Periodo de prueba de 15 días reiniciado');}
+function openSubscriptionModal(){const subData=JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBSCRIPTION));evaluateSubscriptionStatus(subData);document.getElementById('modal-sub-feedback').classList.add('hidden');document.getElementById('modal-sub-code').value='';document.getElementById('subscription-modal').classList.remove('hidden');}
+function closeSubscriptionModal(){document.getElementById('subscription-modal').classList.add('hidden');}
+function renderMainTabs(){const container=document.getElementById('main-tabs');container.innerHTML=NAVIGATION_CONFIG.map(function(cat){const isActive=state.activeCategory===cat.id&&!state.searchQuery;const iconClass=cat.fallbackIcon||cat.icon;return `<button onclick="selectCategory('${cat.id}')" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-heading font-bold whitespace-nowrap transition cursor-pointer ${isActive?'bg-gradient-to-r from-[#D4A359] to-[#F97316] text-[#1A1A1A] shadow-md':'bg-[#242424] text-[#B0B0B0] hover:text-white hover:bg-[#2A2A2A] border border-white/5'}"><i class="fa-solid ${iconClass}"></i><span>${cat.id}</span></button>`;}).join('');}
+function renderSubcategoryPills(){const container=document.getElementById('subcategory-pills');const catConfig=NAVIGATION_CONFIG.find(function(c){return c.id===state.activeCategory;});if(state.searchQuery){container.innerHTML=`<span class="px-3.5 py-1.5 rounded-xl bg-[#D4A359]/20 text-[#D4A359] text-xs font-semibold">Resultados de búsqueda para "${escapeHtml(state.searchQuery)}"</span>`;return;}container.innerHTML=catConfig.subcategories.map(function(sub){const isActive=state.activeSubcategory===sub;return `<button onclick="selectSubcategory('${sub}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${isActive?'bg-white text-[#1A1A1A] shadow':'bg-[#242424] text-[#B0B0B0] hover:text-white border border-white/10'}">${sub}</button>`;}).join('');}
+function selectCategory(categoryId){state.activeCategory=categoryId;state.activeSubcategory='Todas';state.searchQuery='';document.getElementById('search-input').value='';document.getElementById('clear-search-btn').classList.add('hidden');renderMainTabs();renderSubcategoryPills();renderProducts();}
+function selectSubcategory(subcategory){state.activeSubcategory=subcategory;renderSubcategoryPills();renderProducts();}
+function handleSearch(value){state.searchQuery=value.trim();const clearBtn=document.getElementById('clear-search-btn');if(state.searchQuery){clearBtn.classList.remove('hidden');}else{clearBtn.classList.add('hidden');}renderMainTabs();renderSubcategoryPills();renderProducts();}
+function clearSearch(){state.searchQuery='';document.getElementById('search-input').value='';document.getElementById('clear-search-btn').classList.add('hidden');renderMainTabs();renderSubcategoryPills();renderProducts();}
+function renderProducts(){const grid=document.getElementById('products-grid');const emptyState=document.getElementById('empty-search-state');const titleEl=document.getElementById('current-category-title');const subtitleEl=document.getElementById('current-category-subtitle');const countBadge=document.getElementById('products-count-badge');const alertBanner=document.getElementById('category-alert-banner');const alertText=document.getElementById('category-alert-text');let filtered=[];if(state.searchQuery){const q=state.searchQuery.toLowerCase();filtered=CATALOG.filter(function(item){return item.name.toLowerCase().includes(q)||item.description.toLowerCase().includes(q)||item.category.toLowerCase().includes(q)||item.subcategory.toLowerCase().includes(q);});titleEl.textContent='Búsqueda en el Menú';subtitleEl.textContent='Mostrando coincidencias por nombre, categoría o ingrediente.';alertBanner.classList.add('hidden');}else{const catConfig=NAVIGATION_CONFIG.find(function(c){return c.id===state.activeCategory;});titleEl.textContent=catConfig.id;subtitleEl.textContent=catConfig.subtitle;if(catConfig.alertNote){alertBanner.classList.remove('hidden');alertText.textContent=catConfig.alertNote;}else{alertBanner.classList.add('hidden');}filtered=CATALOG.filter(function(item){const matchCat=item.category===state.activeCategory;const matchSub=state.activeSubcategory==='Todas'||item.subcategory===state.activeSubcategory;return matchCat&&matchSub;});}countBadge.textContent=`${filtered.length} ${filtered.length===1?'producto':'productos'}`;if(filtered.length===0){grid.innerHTML='';emptyState.classList.remove('hidden');return;}emptyState.classList.add('hidden');grid.innerHTML=filtered.map(function(product){const hasOptions=Boolean(product.configType);const isRestrictionBadge=product.badge&&product.badge.toLowerCase().includes('no aplica');return `<article data-img-ref="${product.imgRef}" class="group bg-[#242424] hover:bg-[#2A2A2A] border border-white/10 hover:border-[#D4A359]/50 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-2xl"><div><div class="relative h-44 sm:h-48 overflow-hidden bg-[#1A1A1A]"><img src="${product.image}" alt="${escapeHtml(product.name)}" data-img-ref="${product.imgRef}" loading="lazy" onerror="this.src='https://placehold.co/600x400/242424/D4A359?text=ZONA+3'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-gradient-to-t from-[#242424] via-transparent to-black/30"></div><span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-[#1A1A1A]/85 backdrop-blur-md text-[11px] font-semibold text-[#D4A359] border border-white/10">${product.subcategory}</span>${product.badge?`<span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wide shadow ${isRestrictionBadge?'bg-[#E63946] text-white':'bg-[#D4A359] text-[#1A1A1A]'}">${product.badge}</span>`:''}<div class="absolute bottom-2.5 right-3 bg-[#1A1A1A]/95 border border-[#F97316]/40 px-3 py-1 rounded-xl shadow-lg"><span class="font-display font-black text-base sm:text-lg text-[#F97316]">Q${product.price.toFixed(2)}</span></div></div><div class="p-4 pb-2"><div class="flex items-start justify-between gap-2 mb-1.5"><h3 class="font-heading font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#D4A359] transition">${escapeHtml(product.name)}</h3></div><p class="text-xs text-[#B0B0B0] leading-relaxed line-clamp-3">${escapeHtml(product.description)}</p></div></div><div class="p-4 pt-3"><button onclick="handleProductAction(${product.id})" class="w-full py-3 px-4 rounded-2xl font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow ${hasOptions?'bg-[#D4A359] hover:bg-[#E6BC7A] text-[#1A1A1A]':'bg-gradient-to-r from-[#E63946] to-[#F97316] hover:brightness-110 text-white'}"><i class="fa-solid ${hasOptions?'fa-sliders':'fa-plus'}"></i><span>${hasOptions?'Elegir Opciones':'Agregar al Pedido'}</span></button></div></article>`;}).join('');}
+function handleProductAction(productId){const product=CATALOG.find(function(p){return p.id===productId;});if(!product)return;if(!product.configType){addItemToCart(product,'');return;}state.modalProduct=product;document.getElementById('modal-product-subcat').textContent=`${product.category} • ${product.subcategory}`;document.getElementById('modal-product-name').textContent=product.name;document.getElementById('modal-product-desc').textContent=product.description;document.getElementById('modal-product-price').textContent=`Q${product.price.toFixed(2)}`;const container=document.getElementById('modal-options-container');container.innerHTML=buildModalFieldsHTML(product.configType);document.getElementById('options-modal').classList.remove('hidden');}
+function buildModalFieldsHTML(configType){const renderSelect=function(id,label,options){return `<div><label for="${id}" class="block text-xs font-bold text-[#D4A359] uppercase tracking-wider mb-1.5">${label}</label><select id="${id}" class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-3 text-sm text-white outline-none">${options.map(function(opt){return `<option value="${opt}">${opt}</option>`;}).join('')}</select></div>`;};switch(configType){case 'combo_hamb_clasica_1':return renderSelect('opt-burger-1','Elige tu Hamburguesa Clásica:',CLASSIC_BURGERS_OPTIONS)+renderSelect('opt-soda-1','Elige el sabor de tu Gaseosa:',SODA_FLAVORS);case 'combo_hamb_especial_1':return `<div class="bg-[#1A1A1A] border border-[#D4A359]/30 rounded-xl p-3 text-xs text-white"><i class="fa-solid fa-burger text-[#D4A359] mr-1.5"></i> Incluye: <strong>Hamburguesa Especial Torito</strong></div>`+renderSelect('opt-soda-1','Elige el sabor de tu Gaseosa:',SODA_FLAVORS);case 'combo_hamb_pados':return renderSelect('opt-burger-1','Hamburguesa Clásica #1:',CLASSIC_BURGERS_OPTIONS)+renderSelect('opt-burger-2','Hamburguesa Clásica #2:',CLASSIC_BURGERS_OPTIONS)+renderSelect('opt-soda-1','Gaseosa #1:',SODA_FLAVORS)+renderSelect('opt-soda-2','Gaseosa #2:',SODA_FLAVORS);case 'combo_hamb_amigos':return [1,2,3,4].map(function(n){return `<div class="bg-[#1A1A1A] p-3.5 rounded-2xl border border-white/10 space-y-2.5"><p class="text-xs font-extrabold text-white uppercase tracking-wider">Persona #${n}</p>${renderSelect(`opt-burger-${n}`,`Hamburguesa Clásica #${n}:`,CLASSIC_BURGERS_OPTIONS)}${renderSelect(`opt-soda-${n}`,`Gaseosa #${n}:`,SODA_FLAVORS)}</div>`;}).join('');case 'combo_hd_clasico_1':return renderSelect('opt-hd-1','Elige tu Hot Dog Clásico:',CLASSIC_HOTDOGS_OPTIONS)+renderSelect('opt-soda-1','Elige el sabor de tu Gaseosa:',SODA_FLAVORS);case 'combo_hd_especial_1':return `<div class="bg-[#E63946]/10 border border-[#E63946]/30 rounded-xl p-2.5 text-[11px] text-[#E5E5E5]"><i class="fa-solid fa-circle-info text-[#E63946] mr-1"></i> Recuerda: Dogpizza no aplica en combos especiales.</div>`+renderSelect('opt-hd-1','Elige tu Hot Dog Especial:',SPECIAL_HOTDOGS_OPTIONS)+renderSelect('opt-soda-1','Elige el sabor de tu Gaseosa:',SODA_FLAVORS);case 'combo_hd_pados':return `<div class="bg-[#1A1A1A] border border-[#D4A359]/30 rounded-xl p-3 text-xs text-white"><i class="fa-solid fa-hotdog text-[#D4A359] mr-1.5"></i> Incluye: <strong>2 Hot Dogs Americanos + 2 Doritos</strong></div>`+renderSelect('opt-soda-1','Gaseosa #1:',SODA_FLAVORS)+renderSelect('opt-soda-2','Gaseosa #2:',SODA_FLAVORS);case 'combo_hd_amigos':return `<div class="bg-[#1A1A1A] border border-[#D4A359]/30 rounded-xl p-3 text-xs text-white"><i class="fa-solid fa-hotdog text-[#D4A359] mr-1.5"></i> Incluye: <strong>4 Hot Dogs Americanos + 4 Doritos</strong></div>`+[1,2,3,4].map(function(n){return renderSelect(`opt-soda-${n}`,`Gaseosa #${n}:`,SODA_FLAVORS);}).join('');case 'crepa_1_fruta':return renderSelect('opt-fruit','Elige 1 Fruta:',CREPE_FRUITS)+renderSelect('opt-filling','Elige el Relleno:',CREPE_FILLINGS);case 'crepa_mixta':return `<div class="bg-[#1A1A1A] border border-[#D4A359]/30 rounded-xl p-3 text-xs text-white">Incluye mezcla de <strong>Fresa, Banano y Melocotón</strong>.</div>`+renderSelect('opt-filling','Elige el Relleno:',CREPE_FILLINGS);case 'gaseosa_individual':return renderSelect('opt-soda-1','Elige el sabor de tu Gaseosa (en lata):',SODA_FLAVORS);case 'licuado':return `<div><label for="opt-smoothie-preset" class="block text-xs font-bold text-[#D4A359] uppercase tracking-wider mb-1.5">Selecciona una fruta sugerida:</label><select id="opt-smoothie-preset" onchange="document.getElementById('opt-smoothie-custom').value = this.value" class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-3 text-sm text-white outline-none mb-3">${SMOOTHIE_FRUITS.map(function(f){return `<option value="${f}">${f}</option>`;}).join('')}</select><label for="opt-smoothie-custom" class="block text-xs font-bold text-[#B0B0B0] mb-1.5">O escribe la fruta o combinación que prefieras:</label><input type="text" id="opt-smoothie-custom" value="Fresa" placeholder="Ej. Fresa con banano, Piña, Mora..." class="w-full bg-[#1A1A1A] border border-white/15 focus:border-[#D4A359] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" /></div>`;default:return '';}}
+function confirmModalSelection(){const product=state.modalProduct;if(!product)return;let optionsSummary='';const getVal=function(id){return document.getElementById(id)?.value||'';};switch(product.configType){case 'combo_hamb_clasica_1':optionsSummary=`Hamburguesa: ${getVal('opt-burger-1')} | Gaseosa: ${getVal('opt-soda-1')}`;break;case 'combo_hamb_especial_1':optionsSummary=`Hamburguesa: Torito | Gaseosa: ${getVal('opt-soda-1')}`;break;case 'combo_hamb_pados':optionsSummary=`Hamb 1: ${getVal('opt-burger-1')}, Hamb 2: ${getVal('opt-burger-2')} | Gaseosas: ${getVal('opt-soda-1')}, ${getVal('opt-soda-2')}`;break;case 'combo_hamb_amigos':optionsSummary=`Hamb: ${[1,2,3,4].map(function(n){return getVal(`opt-burger-${n}`);}).join(', ')} | Gaseosas: ${[1,2,3,4].map(function(n){return getVal(`opt-soda-${n}`);}).join(', ')}`;break;case 'combo_hd_clasico_1':optionsSummary=`Hot Dog: ${getVal('opt-hd-1')} | Gaseosa: ${getVal('opt-soda-1')}`;break;case 'combo_hd_especial_1':optionsSummary=`Hot Dog: ${getVal('opt-hd-1')} | Gaseosa: ${getVal('opt-soda-1')}`;break;case 'combo_hd_pados':optionsSummary=`2 Hot Dogs Americanos | Gaseosas: ${getVal('opt-soda-1')}, ${getVal('opt-soda-2')}`;break;case 'combo_hd_amigos':optionsSummary=`4 Hot Dogs Americanos | Gaseosas: ${[1,2,3,4].map(function(n){return getVal(`opt-soda-${n}`);}).join(', ')}`;break;case 'crepa_1_fruta':optionsSummary=`Fruta: ${getVal('opt-fruit')} | Relleno: ${getVal('opt-filling')}`;break;case 'crepa_mixta':optionsSummary=`Frutas: Fresa, Banano y Melocotón | Relleno: ${getVal('opt-filling')}`;break;case 'gaseosa_individual':optionsSummary=`Sabor: ${getVal('opt-soda-1')}`;break;case 'licuado':const customFruit=getVal('opt-smoothie-custom').trim()||getVal('opt-smoothie-preset');optionsSummary=`Fruta: ${customFruit}`;break;}addItemToCart(product,optionsSummary);closeOptionsModal();}
+function closeOptionsModal(){state.modalProduct=null;document.getElementById('options-modal').classList.add('hidden');}
+function loadCartFromStorage(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEYS.CART));if(Array.isArray(saved)){state.cart=saved;}}catch(e){state.cart=[];}}
+function saveCartToStorage(){localStorage.setItem(STORAGE_KEYS.CART,JSON.stringify(state.cart));}
+function addItemToCart(product,optionsText){const existingIndex=state.cart.findIndex(function(item){return item.productId===product.id&&item.optionsText===optionsText;});if(existingIndex!==-1){state.cart[existingIndex].quantity+=1;}else{state.cart.push({uid:`${product.id}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,productId:product.id,name:product.name,price:product.price,quantity:1,optionsText:optionsText||'',imgRef:product.imgRef});}saveCartToStorage();updateCartUI();showToast(`Agregado: ${product.name}`);}
+function updateItemQuantity(uid,delta){const index=state.cart.findIndex(function(item){return item.uid===uid;});if(index===-1)return;state.cart[index].quantity+=delta;if(state.cart[index].quantity<=0){state.cart.splice(index,1);}saveCartToStorage();updateCartUI();}
+function removeItemFromCart(uid){state.cart=state.cart.filter(function(item){return item.uid!==uid;});saveCartToStorage();updateCartUI();showToast('Artículo eliminado del pedido');}
+function clearCart(){state.cart=[];saveCartToStorage();updateCartUI();}
+function updateCartUI(){const totalItems=state.cart.reduce(function(acc,item){return acc+item.quantity;},0);const totalAmount=state.cart.reduce(function(acc,item){return acc+item.price*item.quantity;},0);document.getElementById('header-cart-count').textContent=totalItems;document.getElementById('header-cart-total').textContent=`Q${totalAmount.toFixed(2)}`;document.getElementById('mobile-cart-badge').textContent=totalItems;document.getElementById('mobile-cart-total').textContent=`Q${totalAmount.toFixed(2)}`;const mobileFloating=document.getElementById('mobile-floating-cart');if(totalItems>0){mobileFloating.classList.remove('hidden');}else{mobileFloating.classList.add('hidden');}document.getElementById('drawer-items-count').textContent=totalItems;const listContainer=document.getElementById('cart-items-list');const emptyMsg=document.getElementById('empty-cart-message');const summaryBox=document.getElementById('cart-summary-box');const clearBtn=document.getElementById('clear-cart-btn');if(state.cart.length===0){listContainer.innerHTML='';emptyMsg.classList.remove('hidden');summaryBox.classList.add('hidden');clearBtn.classList.add('hidden');return;}emptyMsg.classList.add('hidden');summaryBox.classList.remove('hidden');clearBtn.classList.remove('hidden');document.getElementById('cart-subtotal').textContent=`Q${totalAmount.toFixed(2)}`;document.getElementById('cart-total').textContent=`Q${totalAmount.toFixed(2)}`;listContainer.innerHTML=state.cart.map(function(item,idx){const subtotal=item.price*item.quantity;return `<div class="bg-[#242424] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-[#D4A359]/20 text-[#D4A359] font-bold text-[11px] flex items-center justify-center shrink-0">${idx+1}</span><h4 class="font-heading font-bold text-sm text-white truncate">${escapeHtml(item.name)}</h4></div>${item.optionsText?`<p class="text-[11px] text-[#D4A359] mt-1 leading-snug">${escapeHtml(item.optionsText)}</p>`:''}<div class="flex items-center gap-3 mt-1.5 text-xs"><span class="text-[#B0B0B0]">Unit: Q${item.price.toFixed(2)}</span><span class="font-bold text-[#F97316]">Subtotal: Q${subtotal.toFixed(2)}</span></div></div><div class="flex items-center gap-2 shrink-0"><div class="flex items-center bg-[#1A1A1A] border border-white/10 rounded-xl p-1"><button type="button" onclick="updateItemQuantity('${item.uid}', -1)" class="w-7 h-7 rounded-lg hover:bg-[#2A2A2A] text-white flex items-center justify-center text-xs transition cursor-pointer" title="Disminuir cantidad"><i class="fa-solid fa-minus"></i></button><span class="w-7 text-center font-bold text-xs text-white">${item.quantity}</span><button type="button" onclick="updateItemQuantity('${item.uid}', 1)" class="w-7 h-7 rounded-lg hover:bg-[#2A2A2A] text-white flex items-center justify-center text-xs transition cursor-pointer" title="Aumentar cantidad"><i class="fa-solid fa-plus"></i></button></div><button type="button" onclick="removeItemFromCart('${item.uid}')" class="w-9 h-9 rounded-xl bg-[#E63946]/15 hover:bg-[#E63946] text-[#E63946] hover:text-white border border-[#E63946]/30 flex items-center justify-center transition cursor-pointer" title="Eliminar artículo" aria-label="Eliminar artículo"><i class="fa-solid fa-trash-can text-sm"></i></button></div></div>`;}).join('');}
+function toggleCartDrawer(open){const drawer=document.getElementById('cart-drawer');const backdrop=document.getElementById('cart-drawer-backdrop');if(open){backdrop.classList.remove('hidden');drawer.classList.remove('translate-x-full');document.body.classList.add('overflow-hidden');}else{backdrop.classList.add('hidden');drawer.classList.add('translate-x-full');document.body.classList.remove('overflow-hidden');}}
+function handlePaymentMethodChange(method){const alertBox=document.getElementById('payment-dynamic-alert');if(method==='Depósito / Transferencia bancaria'){alertBox.className='mt-2.5 p-3 rounded-xl text-xs bg-[#D4A359]/15 border border-[#D4A359]/40 text-[#E5E5E5] block';alertBox.innerHTML=`<div class="flex items-start gap-2"><i class="fa-solid fa-building-columns text-[#D4A359] mt-0.5"></i><span><strong>Transferencia / Depósito:</strong> Solicitaremos el número de cuenta al confirmar por WhatsApp.</span></div>`;}else if(method==='Tarjeta de débito o crédito'){alertBox.className='mt-2.5 p-3 rounded-xl text-xs bg-[#F97316]/15 border border-[#F97316]/50 text-white block';alertBox.innerHTML=`<label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="pos-confirmation-checkbox" checked class="mt-0.5 w-4 h-4 accent-[#F97316]" /><span><strong class="text-[#F97316]">Aviso importante:</strong> Se llevará POS inalámbrico, por favor confirma este aviso para enviarlo con el repartidor.</span></label>`;}else{alertBox.className='hidden';alertBox.innerHTML='';}}
+function checkLoyaltyBanner(){try{const loyalty=JSON.parse(localStorage.getItem(STORAGE_KEYS.LOYALTY));if(loyalty&&loyalty.customer&&loyalty.customer.name){document.getElementById('loyalty-customer-name').textContent=loyalty.customer.name;document.getElementById('loyalty-top-banner').classList.remove('hidden');document.getElementById('drawer-load-loyalty-btn').classList.remove('hidden');}}catch(e){}}
+function saveLoyaltyProfile(customerData,cartSnapshot){const payload={savedAt:new Date().toISOString(),customer:customerData,cart:cartSnapshot};localStorage.setItem(STORAGE_KEYS.LOYALTY,JSON.stringify(payload));checkLoyaltyBanner();}
+function loadSavedOrder(includeCartItems){try{const loyalty=JSON.parse(localStorage.getItem(STORAGE_KEYS.LOYALTY));if(!loyalty)return;if(loyalty.customer){document.getElementById('cust-name').value=loyalty.customer.name||'';document.getElementById('cust-phone').value=loyalty.customer.phone||'';document.getElementById('cust-address').value=loyalty.customer.address||'';document.getElementById('cust-reference').value=loyalty.customer.reference||'';if(loyalty.customer.payment){document.getElementById('cust-payment').value=loyalty.customer.payment;handlePaymentMethodChange(loyalty.customer.payment);}document.getElementById('cust-email').value=loyalty.customer.email||'';document.getElementById('cust-notes').value=loyalty.customer.notes||'';}if(includeCartItems&&Array.isArray(loyalty.cart)&&loyalty.cart.length>0){state.cart=loyalty.cart.map(function(item){return Object.assign({},item,{uid:`${item.productId}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`});});saveCartToStorage();updateCartUI();toggleCartDrawer(true);showToast('¡Datos y pedido favorito cargados!');}else{toggleCartDrawer(true);showToast('¡Tus datos de entrega han sido rellenados!');}}catch(e){showToast('No se pudo cargar el perfil guardado');}}
+function submitOrderToWhatsApp(event){event.preventDefault();const errorEl=document.getElementById('checkout-error-msg');errorEl.classList.add('hidden');if(state.cart.length===0){errorEl.textContent='Agrega al menos un producto a tu carrito antes de enviar el pedido.';errorEl.classList.remove('hidden');return;}const name=document.getElementById('cust-name').value.trim();const phone=document.getElementById('cust-phone').value.trim();const address=document.getElementById('cust-address').value.trim();const reference=document.getElementById('cust-reference').value.trim();const payment=document.getElementById('cust-payment').value;const email=document.getElementById('cust-email').value.trim();const notes=document.getElementById('cust-notes').value.trim();const saveLoyalty=document.getElementById('save-loyalty-checkbox').checked;if(!name||!phone||!address||!reference||!payment){errorEl.textContent='Por favor completa todos los campos obligatorios marcados con asterisco (*).';errorEl.classList.remove('hidden');return;}if(payment==='Tarjeta de débito o crédito'){const posCheck=document.getElementById('pos-confirmation-checkbox');if(posCheck&&!posCheck.checked){errorEl.textContent='Por favor marca la confirmación de aviso para llevar POS inalámbrico.';errorEl.classList.remove('hidden');return;}}if(saveLoyalty){saveLoyaltyProfile({name:name,phone:phone,address:address,reference:reference,payment:payment,email:email,notes:notes},state.cart);}const nowStr=new Date().toLocaleString('es-GT',{dateStyle:'short',timeStyle:'short'});const totalAmount=state.cart.reduce(function(acc,item){return acc+item.price*item.quantity;},0);let lines=[];lines.push('*🍔 ZONA 3 — NUEVO PEDIDO*');lines.push('_Donde el antojo se hace sabor_');lines.push(`📅 *Fecha/Hora:* ${nowStr}`);lines.push('-----------------------------------');lines.push('*📋 DETALLE DEL PEDIDO (Orden de selección):*');state.cart.forEach(function(item,index){const itemSubtotal=item.price*item.quantity;lines.push(`${index+1}. *${item.quantity}x ${item.name}* — Q${item.price.toFixed(2)} c/u (Subtotal: *Q${itemSubtotal.toFixed(2)}*)`);if(item.optionsText){lines.push(`   • _Opciones:_ ${item.optionsText}`);}});lines.push('-----------------------------------');lines.push(`💰 *TOTAL A PAGAR: Q${totalAmount.toFixed(2)}*`);let paymentNote='';if(payment==='Tarjeta de débito o crédito'){paymentNote=' _(Aviso confirmado: llevar POS inalámbrico)_';}else if(payment==='Depósito / Transferencia bancaria'){paymentNote=' _(Solicito número de cuenta para transferir)_';}lines.push(`💳 *Método de pago:* ${payment}${paymentNote}`);lines.push('-----------------------------------');lines.push('*📍 DATOS DE ENTREGA:*');lines.push(`• *Cliente:* ${name}`);lines.push(`• *Teléfono/WA:* ${phone}`);lines.push(`• *Dirección:* ${address}`);lines.push(`• *Referencia:* ${reference}`);if(email){lines.push(`• *Correo:* ${email}`);}if(notes){lines.push(`• *Notas adicionales:* ${notes}`);}lines.push('-----------------------------------');lines.push('_Servicio a domicilio por orden de llegada • Santiago Sacatepéquez_');const messageText=lines.join('\n');const whatsappUrl=`https://wa.me/50245329298?text=${encodeURIComponent(messageText)}`;window.open(whatsappUrl,'_blank','noopener,noreferrer');}
+let toastTimeout=null;
+function showToast(message){const toast=document.getElementById('toast-notification');document.getElementById('toast-message').textContent=message;toast.classList.remove('hidden');if(toastTimeout)clearTimeout(toastTimeout);toastTimeout=setTimeout(function(){toast.classList.add('hidden');},2600);}
+function escapeHtml(str){if(!str)return '';return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+window.activateSubscriptionFromLock=activateSubscriptionFromLock;
+window.activateSubscriptionFromModal=activateSubscriptionFromModal;
+window.simulateSubscriptionExpiration=simulateSubscriptionExpiration;
+window.resetTrial15Days=resetTrial15Days;
+window.openSubscriptionModal=openSubscriptionModal;
+window.closeSubscriptionModal=closeSubscriptionModal;
+window.selectCategory=selectCategory;
+window.selectSubcategory=selectSubcategory;
+window.handleSearch=handleSearch;
+window.clearSearch=clearSearch;
+window.handleProductAction=handleProductAction;
+window.confirmModalSelection=confirmModalSelection;
+window.closeOptionsModal=closeOptionsModal;
+window.updateItemQuantity=updateItemQuantity;
+window.removeItemFromCart=removeItemFromCart;
+window.clearCart=clearCart;
+window.toggleCartDrawer=toggleCartDrawer;
+window.handlePaymentMethodChange=handlePaymentMethodChange;
+window.loadSavedOrder=loadSavedOrder;
+window.submitOrderToWhatsApp=submitOrderToWhatsApp;
+</script>
+</body>
+</html>
